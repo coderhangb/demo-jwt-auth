@@ -1,0 +1,59 @@
+<%- include('partials/header'); -%>
+
+<form>
+  <h2>Sign up</h2>
+  <label for="email">Email</label>
+  <input type="text" name="email" id="email" required autocomplete="off" />
+  <div class="email error"></div>
+
+  <label for="password">Password</label>
+  <input type="password" name="password" id="password" required />
+  <div class="password error"></div>
+
+  <button>Sign up</button>
+</form>
+
+<script>
+  const form = document.getElementsByTagName("form")[0];
+  const emailError = document.getElementsByClassName("email error")[0];
+  const passwordError = document.getElementsByClassName("password error")[0];
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    emailError.textContent = "";
+    passwordError.textContent = "";
+
+    // get submit value
+    const email = form.email.value;
+    const password = form.password.value;
+
+    try {
+      const res = await fetch("/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
+      const data = await res.json();
+      // console.log(data);
+
+      if (res.status === 400) {
+        emailError.textContent = data.email;
+        passwordError.textContent = data.password;
+      }
+
+      if (res.status === 201) {
+        location.assign("/"); // similar to window.location.href="/"
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  });
+</script>
+
+<%- include('partials/footer'); -%>
