@@ -21,15 +21,14 @@ app.set("view engine", "ejs");
 
 // database connection
 const dbURI = process.env.MONGO_URI;
+const port = process.env.PORT || 3000;
 
 async function connectDb() {
   try {
     await mongoose.connect(dbURI, {
       dbName: "jwt-auth",
     });
-    app.listen(3000, () => {
-      console.log("Server running on port 3000");
-    });
+    app.listen(port);
   } catch (error) {
     console.log(error);
   }
